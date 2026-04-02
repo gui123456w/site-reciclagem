@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Reciclagem</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body class="bg-light">
+    <div class="container py-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title mb-3">Pontos de Coleta</h1>
+
+
+                <section class="mb-3">
+                    <label for="filtro" class="form-label">Filtrar por tipo de material</label>
+                    <input id="filtro" type="text" class="form-control" placeholder="Digite plástico, papel, metal..." />
+                </section>
+
+                <section id="formulario" class="mb-4">
+                    <h2 class="h5">Adicionar/Editar local</h2>
+                    <div class="mb-2">
+                        <input id="nome" class="form-control" placeholder="Nome" />
+                    </div>
+                    <div class="mb-2">
+                        <input id="endereco" class="form-control" placeholder="Endereço" />
+                    </div>
+                    <div class="mb-2">
+                        <input id="horario" class="form-control" placeholder="Horário (ex: 08:00 - 18:00)" />
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <input id="latitude" type="number" step="0.000001" class="form-control" placeholder="Latitude (opcional)" />
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <input id="longitude" type="number" step="0.000001" class="form-control" placeholder="Longitude (opcional)" />
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button id="btnSalvar" class="btn btn-success">Salvar</button>
+                        <button id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+                    </div>
+                    <p id="msg" class="mt-2"></p>
+                    <small id="editInfo" class="text-muted"></small>
+                </section>
+
+                <section id="lista">
+                    <h2 class="h5">Lista de Locais</h2>
+                    <ul id="locais" class="list-group"></ul>
+                </section>
+            </div>
+        </div>
+        <div id="map" class="my-4" style="height: 300px;"></div>
+    </div>
+</body>
+</html>
